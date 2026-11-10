@@ -1,0 +1,132 @@
+* { box-sizing: border-box; }
+
+[hidden] { display: none !important; }
+
+body {
+  margin: 0;
+  background: #f0f2f7;
+  color: #1f2430;
+  font-family: system-ui, Arial, sans-serif;
+}
+
+.top {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: #fff;
+  border-bottom: 1px solid #dde1ec;
+}
+
+.top-inner {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.top h1 {
+  margin: 0;
+  font-size: 20px;
+  white-space: nowrap;
+}
+
+.search {
+  flex: 1;
+  min-width: 0;
+  padding: 9px 12px;
+  font-size: 15px;
+  border: 1px solid #c9cfe0;
+  border-radius: 8px;
+  outline: none;
+}
+.search:focus { border-color: #6c5ce7; }
+
+.feed {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 16px;
+}
+
+.posts {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.card {
+  background: #fff;
+  border: 1px solid #e1e5f0;
+  border-radius: 10px;
+  padding: 16px;
+}
+
+.card-title {
+  margin: 0 0 8px;
+  font-size: 17px;
+  text-transform: capitalize;
+}
+
+.card-body {
+  margin: 0 0 12px;
+  line-height: 1.5;
+  color: #3d4455;
+}
+
+.card-author {
+  font-size: 13px;
+  color: #7a8196;
+}
+
+.status {
+  margin-top: 16px;
+  padding: 14px;
+  text-align: center;
+  color: #5b6277;
+}
+
+.loader {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.spinner {
+  width: 20px;
+  height: 20px;
+  border: 3px solid #d5d9e8;
+  border-top-color: #6c5ce7;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.error {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  background: #fdecec;
+  border: 1px solid #f5b5b5;
+  border-radius: 10px;
+  color: #b3261e;
+}
+
+.retry {
+  padding: 8px 18px;
+  font-size: 14px;
+  border: none;
+  border-radius: 8px;
+  background: #6c5ce7;
+  color: #fff;
+  cursor: pointer;
+}
+.retry:hover { background: #7d6ff0; }
+
+.end { font-weight: 600; }
