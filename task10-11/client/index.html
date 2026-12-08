@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zen-Money</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="container">
+    <header class="header">
+      <h1>Zen-Money</h1>
+      <button id="theme-toggle" type="button">Тема</button>
+    </header>
+
+    <div id="message" class="message" hidden></div>
+
+    <section class="summary" aria-label="Сводка">
+      <div class="card income">Доходы <strong id="sum-income">0</strong></div>
+      <div class="card expense">Расходы <strong id="sum-expense">0</strong></div>
+      <div class="card balance">Баланс <strong id="sum-balance">0</strong></div>
+    </section>
+
+    <section class="panel">
+      <h2 id="form-title">Новая операция</h2>
+      <form id="tx-form" novalidate>
+        <label>Сумма <input id="f-amount" type="number" step="0.01" min="0.01" required></label>
+        <label>Тип
+          <select id="f-type">
+            <option value="expense">Расход</option>
+            <option value="income">Доход</option>
+          </select>
+        </label>
+        <label>Категория <select id="f-category" required></select></label>
+        <label>Дата <input id="f-date" type="date" required></label>
+        <label class="wide">Комментарий <input id="f-comment" type="text" maxlength="200"></label>
+        <div class="actions">
+          <button type="submit" id="f-submit">Добавить</button>
+          <button type="button" id="f-cancel" hidden>Отмена</button>
+        </div>
+      </form>
+
+      <form id="cat-form" class="inline-form" novalidate>
+        <input id="c-name" type="text" placeholder="Новая категория" maxlength="50">
+        <select id="c-type">
+          <option value="expense">Расход</option>
+          <option value="income">Доход</option>
+        </select>
+        <button type="submit">Создать категорию</button>
+      </form>
+    </section>
+
+    <section class="panel">
+      <h2>Фильтры (запрос к серверу)</h2>
+      <form id="filters" class="inline-form">
+        <select id="flt-type">
+          <option value="">Все типы</option>
+          <option value="income">Доходы</option>
+          <option value="expense">Расходы</option>
+        </select>
+        <select id="flt-category"></select>
+        <label>с <input id="flt-from" type="date"></label>
+        <label>по <input id="flt-to" type="date"></label>
+        <button type="button" id="flt-reset">Сбросить</button>
+      </form>
+    </section>
+
+    <section class="panel">
+      <h2>Операции</h2>
+      <ul id="tx-list" class="tx-list"></ul>
+    </section>
+  </main>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
