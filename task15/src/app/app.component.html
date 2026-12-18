@@ -1,0 +1,31 @@
+<main class="app">
+  <h1>Todo-list (Angular)</h1>
+
+  <div class="todo-form">
+    <!-- [(ngModel)] — двустороннее связывание: поле ↔ свойство newText -->
+    <input [(ngModel)]="newText" (keyup.enter)="addTodo()" placeholder="Новая задача" />
+    <button type="button" (click)="addTodo()">Добавить</button>
+  </div>
+
+  <div class="filter">
+    <label>Показать:
+      <select [(ngModel)]="filter">
+        <option value="all">Все</option>
+        <option value="active">Невыполненные</option>
+        <option value="done">Выполненные</option>
+      </select>
+    </label>
+  </div>
+
+  <p class="stats">Всего: {{ stats.total }} · Выполнено: {{ stats.done }} · Осталось: {{ stats.left }}</p>
+
+  <!-- *ngIf — условное отображение -->
+  <p class="empty" *ngIf="visibleTodos.length === 0">Список пуст</p>
+
+  <!-- *ngFor — вывод списка -->
+  <ul class="todo-list">
+    <li *ngFor="let todo of visibleTodos; trackBy: trackById">
+      <app-todo-item [todo]="todo" (toggled)="onToggle($event)" (removed)="onRemove($event)"></app-todo-item>
+    </li>
+  </ul>
+</main>
